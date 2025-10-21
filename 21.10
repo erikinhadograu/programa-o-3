@@ -1,0 +1,80 @@
+<?php
+abstract class Pessoa {
+    protected $nome;
+    protected $idade;
+    protected $sexo;
+    public function __construct($nome, $idade, $sexo) {
+        $this->nome = $nome;
+        $this->idade = $idade;
+        $this->sexo = $sexo;}
+    final public function fazerAniversario() {
+        $this->idade++;
+        echo "Parabéns pelo seu anversário, {$this->nome}! Você fez {$this->idade} anos.\n";}}
+    class Visitante extends Pessoa {}
+    class Aluno extends Pessoa {
+    protected $matricula;
+    protected $curso;
+    public function __construct($nome, $idade, $sexo, $matricula, $curso) {
+        parent::__construct($nome, $idade, $sexo);
+        $this->matricula = $matricula;
+        $this->curso = $curso;}
+    public function pagarMensalidade() {
+        echo "Mensalidade paga com sucesso por {$this->nome}!\n";}}
+    class Bolsista extends Aluno {
+    private $bolsa;
+    public function __construct($nome, $idade, $sexo, $matricula, $curso, $bolsa) {
+        parent::__construct($nome, $idade, $sexo, $matricula, $curso);
+        $this->bolsa = $bolsa;}
+    public function renovarBolsa() {
+        echo "Bolsa renovada com sucesso!\n";}
+    public function pagarMensalidade() {
+        echo "Mensalidade paga com desconto por {$this->nome}.\n";}}
+    class Professor extends Pessoa {
+    protected $especialidade;
+    protected $salario;
+    public function __construct($nome, $idade, $sexo, $especialidade, $salario) {
+        parent::__construct($nome, $idade, $sexo);
+        $this->especialidade = $especialidade;
+        $this->salario = $salario;}
+    public function receberAumento($valor) {
+        $this->salario += $valor;
+        echo "Aumento de R$ {$valor} concedido. Salário atual: R$ {$this->salario}\n";}}
+        echo " Teste de fazerAniversario (usando Visitante) ";
+        $v1 = new Visitante("João", 25, "M");
+        echo "Dados de v1: ";
+        var_dump($v1); // Mostra atributos herdados
+        $v1->fazerAniversario();
+        echo " Visitante ";
+        echo "Dados de v1: ";
+        var_dump($v1);
+        $v1->fazerAniversario();
+        echo "\ Aluno ";
+        $a1 = new Aluno("Maria", 20, "F", 12345, "Engenharia");
+        echo "Dados de a1: ";
+        var_dump($a1);
+        $a1->pagarMensalidade();
+        echo "\ Bolsista ";
+        $b1 = new Bolsista("Ana", 21, "F", 11111, "Direito", 50);
+        echo "Dados de b1: ";
+        var_dump($b1);
+        $b1->renovarBolsa();
+        $b1->pagarMensalidade();
+        echo "\Vetor e Ações Específicas ";
+    $pessoas = [
+    new Aluno("Maria", 20, "F", 12345, "Engenharia"),
+    new Aluno("Pedro", 22, "M", 67890, "Medicina"),
+    new Bolsista("Ana", 21, "F", 11111, "Direito", 50),
+    new Professor("Carlos", 40, "M", "Matemática", 5000) ];
+
+    foreach ($pessoas as $p) {
+    echo "Tipo: " . get_class($p) . "\n";
+    if ($p instanceof Aluno) {
+        $p->pagarMensalidade();
+        if ($p instanceof Bolsista) {
+            $p->renovarBolsa(); }
+    } elseif ($p instanceof Professor) {
+        $p->receberAumento(500);
+    }
+    echo "\n";}
+
+?>
