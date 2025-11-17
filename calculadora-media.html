@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Média Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .semestre {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .semestre h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .notas-grupo {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group label {
+            min-width: 80px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-semestre {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-semestre:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-final {
+            background: #764ba2;
+            color: white;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .btn-final:hover {
+            background: #653a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .resultado {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .resultado.show {
+            display: block;
+        }
+
+        .resultado.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+
+        .resultado.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .resultado.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+
+        .resultado-final {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        .resultado-final.show {
+            display: block;
+        }
+
+        .resultado-final.aprovado {
+            background: #d4edda;
+            color: #155724;
+            border: 3px solid #28a745;
+        }
+
+        .resultado-final.exame {
+            background: #fff3cd;
+            color: #856404;
+            border: 3px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Calculadora de Média Escolar</h1>
+
+        <div class="semestre">
+            <h2>1º Semestre</h2>
+            <div class="notas-grupo">
+                <div class="input-group">
+                    <label>Nota 1:</label>
+                    <input type="number" id="nota1" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+                <div class="input-group">
+                    <label>Nota 2:</label>
+                    <input type="number" id="nota2" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+                <div class="input-group">
+                    <label>Nota 3:</label>
+                    <input type="number" id="nota3" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+            </div>
+            <button class="btn-semestre" onclick="calcularPrimeiroSemestre()">Calcular 1º Semestre</button>
+            <div id="resultado1" class="resultado"></div>
+        </div>
+
+        <div class="semestre">
+            <h2>2º Semestre</h2>
+            <div class="notas-grupo">
+                <div class="input-group">
+                    <label>Nota 1:</label>
+                    <input type="number" id="nota4" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+                <div class="input-group">
+                    <label>Nota 2:</label>
+                    <input type="number" id="nota5" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+                <div class="input-group">
+                    <label>Nota 3:</label>
+                    <input type="number" id="nota6" min="0" max="10" step="0.1" placeholder="0.0">
+                </div>
+            </div>
+            <button class="btn-semestre" onclick="calcularSegundoSemestre()">Calcular 2º Semestre</button>
+            <div id="resultado2" class="resultado"></div>
+        </div>
+
+        <button class="btn-final" onclick="calcularMediaFinal()">📊 Calcular Média Final</button>
+        <div id="resultadoFinal" class="resultado-final"></div>
+    </div>
+
+    <script>
+        let mediaPrimeiroSemestre = null;
+        let mediaSegundoSemestre = null;
+
+        function calcularPrimeiroSemestre() {
+            const nota1 = parseFloat(document.getElementById('nota1').value);
+            const nota2 = parseFloat(document.getElementById('nota2').value);
+            const nota3 = parseFloat(document.getElementById('nota3').value);
+
+            if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3)) {
+                alert('Por favor, preencha todas as notas do 1º semestre!');
+                return;
+            }
+
+            if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10 || nota3 < 0 || nota3 > 10) {
+                alert('As notas devem estar entre 0 e 10!');
+                return;
+            }
+
+            mediaPrimeiroSemestre = (nota1 + nota2 + nota3) / 3;
+
+            const resultadoDiv = document.getElementById('resultado1');
+            resultadoDiv.className = 'resultado info show';
+            resultadoDiv.innerHTML = `Média do 1º Semestre: ${mediaPrimeiroSemestre.toFixed(2)}`;
+        }
+
+        function calcularSegundoSemestre() {
+            const nota4 = parseFloat(document.getElementById('nota4').value);
+            const nota5 = parseFloat(document.getElementById('nota5').value);
+            const nota6 = parseFloat(document.getElementById('nota6').value);
+
+            if (isNaN(nota4) || isNaN(nota5) || isNaN(nota6)) {
+                alert('Por favor, preencha todas as notas do 2º semestre!');
+                return;
+            }
+
+            if (nota4 < 0 || nota4 > 10 || nota5 < 0 || nota5 > 10 || nota6 < 0 || nota6 > 10) {
+                alert('As notas devem estar entre 0 e 10!');
+                return;
+            }
+
+            mediaSegundoSemestre = (nota4 + nota5 + nota6) / 3;
+
+            const resultadoDiv = document.getElementById('resultado2');
+            resultadoDiv.className = 'resultado info show';
+            resultadoDiv.innerHTML = `Média do 2º Semestre: ${mediaSegundoSemestre.toFixed(2)}`;
+        }
+
+        function calcularMediaFinal() {
+            if (mediaPrimeiroSemestre === null || mediaSegundoSemestre === null) {
+                alert('Por favor, calcule as médias dos dois semestres primeiro!');
+                return;
+            }
+
+            const mediaFinal = ((mediaPrimeiroSemestre * 0.4) + (mediaSegundoSemestre * 0.6)) / 2;
+
+            const resultadoDiv = document.getElementById('resultadoFinal');
+            resultadoDiv.className = 'resultado-final show';
+
+            if (mediaFinal >= 7) {
+                resultadoDiv.classList.add('aprovado');
+                resultadoDiv.innerHTML = `
+                    🎉 APROVADO! 🎉<br>
+                    Média Final: ${mediaFinal.toFixed(2)}<br>
+                    Parabéns! Você foi aprovado!
+                `;
+            } else {
+                resultadoDiv.classList.add('exame');
+                resultadoDiv.innerHTML = `
+                    ⚠️ EM EXAME ⚠️<br>
+                    Média Final: ${mediaFinal.toFixed(2)}<br>
+                    Você precisa fazer o exame final.
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
